@@ -59,6 +59,9 @@ export default function CarMakeContent({ makes }: Props) {
 
   return (
     <div className="cm-content">
+      <noscript>
+        <style>{`.cm-info-panel[hidden] { display: block; }`}</style>
+      </noscript>
 
       {/* Desktop card grid */}
       <div className="cm-cards" role="list" aria-label="Välj bilmärke">
@@ -72,6 +75,7 @@ export default function CarMakeContent({ makes }: Props) {
             onClick={() => handleSelect(make.id)}
             onMouseEnter={() => setHoveredMake(make.id)}
             onMouseLeave={() => setHoveredMake(null)}
+            aria-controls={`cm-panel-${make.id}`}
             aria-pressed={activeMake === make.id}
             aria-label={`Visa information om ${make.label}`}
             >
@@ -101,16 +105,18 @@ export default function CarMakeContent({ makes }: Props) {
       {/* Mobile swipe carousel */}
       <MobileCarousel makes={makes} onSelect={setActiveMake} activeMake={activeMake} />
 
-      {/* Info panel */}
-      {selected && (
+      {/* Render every brand in the initial HTML; selection only controls visibility. */}
+      {makes.map(make => (
         <div
+          key={make.id}
+          hidden={activeMake !== make.id}
           className="cm-info-panel"
-          id={`cm-panel-${selected.id}`}
-          aria-label={`Information om ${selected.label}`}
+          id={`cm-panel-${make.id}`}
+          aria-label={`Information om ${make.label}`}
         >
           {/* Sub-section tag links */}
-          <nav className="cm-tag-nav" aria-label={`${selected.label} sektioner`}>
-            {selected.sections.map(sec => (
+          <nav className="cm-tag-nav" aria-label={`${make.label} sektioner`}>
+            {make.sections.map(sec => (
               <a key={sec.id} href={`#${sec.anchorId}`} className="cm-tag">
                 {sec.heading.replace(' Service', '').replace(' service', '')}
               </a>
@@ -118,8 +124,8 @@ export default function CarMakeContent({ makes }: Props) {
           </nav>
 
           {/* Sections */}
-          {selected.sections.map((sec, index) => (
-            <article ref={index === 0 ? firstSectionRef : undefined} key={sec.id} className="cm-section" id={sec.anchorId}>
+          {make.sections.map((sec, index) => (
+            <article ref={index === 0 && activeMake === make.id ? firstSectionRef : undefined} key={sec.id} className="cm-section" id={sec.anchorId}>
               <h3 className="cm-section-heading">{sec.heading}</h3>
               <div className="cm-section-body">
                 {sec.imageSrc && (
@@ -128,7 +134,7 @@ export default function CarMakeContent({ makes }: Props) {
                       src={sec.imageSrc}
                       alt={sec.imageAlt}
                       fill
-                      loading='eager'
+                      loading='lazy'
                       sizes="(max-width: 48rem) 100vw, 40vw"
                       className="cm-section-img"
                       quality={85}
@@ -152,14 +158,14 @@ export default function CarMakeContent({ makes }: Props) {
 
           <div className="cm-panel-cta">
             <Link href="/booking" className="cm-btn-primary">
-              Boka service för {selected.label}
+              Boka service för {make.label}
             </Link>
             <p className="cm-contact-note">
               Har du frågor? <Link href="/kontakt.html">Kontakta oss.</Link>
             </p>
           </div>
         </div>
-      )}
+      ))}
       {selected && (
         <nav
           className={`cm-mobile-booking${bookingVisible ? ' is-visible' : ''}`}
