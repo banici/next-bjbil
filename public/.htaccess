@@ -1,0 +1,71 @@
+# Static Next.js website on one.com
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Canonical HTTPS domain
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.bjbil\.se$ [NC]
+RewriteRule ^ https://bjbil.se%{REQUEST_URI} [R=301,L]
+
+# Previous URLs
+RewriteRule ^about/?$ /foretag.html [R=301,L]
+RewriteRule ^contact/?$ /kontakt.html [R=301,L]
+RewriteRule ^car-makes/?$ /car-make-selection.html [R=301,L]
+RewriteRule ^tire-hotel/?$ /dack-hotell.html [R=301,L]
+RewriteRule ^nostalgi/?$ /nostalgi-page.html [R=301,L]
+RewriteRule ^services/?$ /tjanster.html [R=301,L]
+RewriteRule ^services/service-underhall/?$ /tjanster-service.html [R=301,L]
+RewriteRule ^services/fordonsdiagnos/?$ /tjanster-motorlampa.html [R=301,L]
+RewriteRule ^services/mjukvara/?$ /tjanster-mjukvara.html [R=301,L]
+RewriteRule ^services/elbilsverkstad/?$ /tjanster-elbilsverkstad.html [R=301,L]
+RewriteRule ^services/ac-service/?$ /tjanster-ac-service.html [R=301,L]
+RewriteRule ^services/hjulinstallning-dack/?$ /tjanster-missljud.html [R=301,L]
+RewriteRule ^services/vatgas-rengoring/?$ /tjanster-hydrive.html [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^om_oss\.html/?$ /foretag.html [R=301,L]
+RewriteRule ^dack\.html/?$ /tjanster-missljud.html [R=301,L]
+
+# Legacy brand pages
+RewriteRule ^index_(bmw|mini|tesla|vw)\.html$ /car-make-selection.html [R=301,L]
+RewriteRule ^(bmw|mini|vw)verkstad\.html$ /car-make-selection.html [R=301,L]
+RewriteRule ^bmw-info-page\.html$ /car-make-selection.html [R=301,L]
+
+# Explicit page mappings must run before Apache handles the RSC directories.
+# Accept trailing slashes too, including previously cached directory redirects.
+RewriteRule ^car-make-selection\.html/?$ car-make-selection.html.html [END]
+RewriteRule ^dack-hotell\.html/?$ dack-hotell.html.html [END]
+RewriteRule ^foretag\.html/?$ foretag.html.html [END]
+RewriteRule ^kontakt\.html/?$ kontakt.html.html [END]
+RewriteRule ^nostalgi-page\.html/?$ nostalgi-page.html.html [END]
+RewriteRule ^tjanster-ac-service\.html/?$ tjanster-ac-service.html.html [END]
+RewriteRule ^tjanster-elbilsverkstad\.html/?$ tjanster-elbilsverkstad.html.html [END]
+RewriteRule ^tjanster-hydrive\.html/?$ tjanster-hydrive.html.html [END]
+RewriteRule ^tjanster-missljud\.html/?$ tjanster-missljud.html.html [END]
+RewriteRule ^tjanster-mjukvara\.html/?$ tjanster-mjukvara.html.html [END]
+RewriteRule ^tjanster-motorlampa\.html/?$ tjanster-motorlampa.html.html [END]
+RewriteRule ^tjanster-service\.html/?$ tjanster-service.html.html [END]
+RewriteRule ^tjanster\.html/?$ tjanster.html.html [END]
+RewriteRule ^booking/?$ booking.html [END]
+
+# Serve real assets directly
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Resolve exported pages, including /booking and routes ending in .html
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# Existing directories use their DirectoryIndex
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+AddType video/mp4 .mp4 .MP4
+AddType image/webp .webp
+
+# Preserve the existing hosting CORS policy
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+</IfModule>

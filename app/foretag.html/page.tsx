@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description:
       'Familjeföretag med över 40 års erfarenhet av bilservice i Mölndal. Träffa teamet bakom verkstaden.',
     url: 'https://bjbil.se/foretag.html',
-    // images: [{ url: '/images/personal/grupp-foto-mobile.jpg', width: 1200, height: 630 }],
+    // images: [{ url: '/images/personal/grupp-foto-mobile.webp', width: 1200, height: 630 }],
   },
 };
 
@@ -45,7 +45,7 @@ export default function OmOssPage() {
         </div>
         <div className="om-oss-image-wrapper">
           <Image
-            src="/images/personal/grupp-foto-mobile.jpg"
+            src="/images/personal/grupp-foto-mobile.webp"
             alt="Teamet på Bo & Jimmy Bilservice AB"
             width={600}
             height={600}
@@ -126,7 +126,7 @@ export default function OmOssPage() {
             <article className="om-oss-box-card" aria-label="Nostalgialbum">
               <div className="card-image">
                 <Image
-                  src="/images/nostaligapresentation.png"
+                  src="/images/nostaligapresentation.webp"
                   alt="Historiska bilder från Bo & Jimmy Bilservice genom åren"
                   width={600}
                   height={400}

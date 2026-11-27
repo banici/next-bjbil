@@ -39,7 +39,7 @@ export default function TjansterPage() {
       <div className="services-bg-wrapper">
         {/* Background image */}
         <Image
-          src="/images/service-banner/service-background-2.png"
+          src="/images/service-banner/service-background-2.webp"
           alt=""
           aria-hidden="true"
           fill

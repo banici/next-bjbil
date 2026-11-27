@@ -1,3 +1,17 @@
+# Bo & Jimmy – statisk export till one.com
+
+`npm run build` bygger webbplatsen och skapar mappen `out/`. På Windows PowerShell kan du använda `npm.cmd run build`.
+
+Ladda upp **innehållet** i `out/` till webbhotellets webbrot, inklusive `.htaccess`, `_next/`, bilder, videor och alla `.txt`-filer. Säkerhetskopiera först den gamla webbplatsen och dess `.htaccess`. Blanda inte gamla sidfiler med exporten: en gammal `kontakt.html` kan annars visas i stället för den nya sidan. Spara arkivet utanför den aktiva webbroten.
+
+Adresser som `/kontakt.html` exporteras som `kontakt.html.html`. Reglerna i `public/.htaccess` kopieras till `out/.htaccess` och kopplar adresserna till rätt filer. Byt inte namn på de exporterade filerna eller mapparna. Ändra framtida webbserverregler i `public/.htaccess` och bygg på nytt.
+
+`npm run dev` fungerar för utveckling. `next start` används inte med statisk export. En vanlig lokal filserver kan visa filer, men testar inte Apaches `.htaccess`-regler. Kontrollera därför direktbesök, omdirigeringar och 404 på one.com före lanseringen. Bokningsformulärets EmailJS-leverans behöver också kontrolleras på den publicerade domänen.
+
+Äldre reservdels-, tuning- och fotosidor saknar ännu fullständig migreringsmappning. Bevara deras innehåll eller besluta om relevanta ersättare innan de tas bort från webbhotellet.
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

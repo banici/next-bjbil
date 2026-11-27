@@ -1,6 +1,8 @@
 import { SERVICES } from './components/ServiceData/ServiceData';
 import { MetadataRoute } from 'next';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...SERVICES.map((service) => ({ url: `https://bjbil.se${service.path}`, lastModified: new Date() })),

@@ -43,7 +43,7 @@ export default function StickyDack() {
     <div ref={stickyRef} className="sticky-dack">
       <Link href="/dack-hotell.html">
         <Image
-          src="/icons/dack-hotell.png"
+          src="/site-icons/dack-hotell.webp"
           alt="Däckhotell - Säker förvaring av dina däck"
           width={200}
           height={200}

@@ -34,25 +34,25 @@ export const metadata: Metadata = {
 
 const steps = [
   {
-    img: '/images/tire-hotel/dack-byte.png',
+    img: '/images/tire-hotel/dack-byte.webp',
     title: 'Däckbyte',
     description:
       'Vi börjar med att byta dina däck inför säsongen så att du kör tryggt och lagligt.',
   },
   {
-    img: '/images/tire-hotel/dack-tvatt.png',
+    img: '/images/tire-hotel/dack-tvatt.webp',
     title: 'Tvätt av däck & fälgar',
     description:
       'Efter bytet rengör vi dina gamla däck och fälgar noggrant, så de är fräscha inför förvaring.',
   },
   {
-    img: '/images/tire-hotel/dack-lager.png',
+    img: '/images/tire-hotel/dack-lager.webp',
     title: 'Säker förvaring',
     description:
       'Dina däck placeras i vårt låsta och torra förvaringsutrymme där de lagras skonsamt och tryggt.',
   },
   {
-    img: '/images/tire-hotel/dack-byte.png',
+    img: '/images/tire-hotel/dack-byte.webp',
     title: 'Nytt däckskifte nästa säsong',
     description:
       'När det är dags för nästa säsong hämtar vi fram dina däck igen och utför ett nytt däckbyte – snabbt och smidigt.',
@@ -101,7 +101,7 @@ export default function DackhotellPage() {
       <section className="dack-hero" aria-labelledby="dack-hero-heading">
         <div className="dack-img-container">
           <Image
-            src="/images/tire-hotel/dack-bild.jpg"
+            src="/images/tire-hotel/dack-bild.webp"
             alt="Däck och fälgar staplade i ett modernt däckhotell"
             fill
             priority

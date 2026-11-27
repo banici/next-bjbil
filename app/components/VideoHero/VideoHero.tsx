@@ -82,14 +82,14 @@ export default function VideoHero() {
         autoPlay
         playsInline
         loop
+        poster="/images/fallback-img-lift.webp"
         preload="auto"       // changed from "metadata" — more reliable on iOS
         role="presentation"
         aria-hidden="true"
         // iOS Safari requires these as direct HTML attributes
         {...({ 'webkit-playsinline': 'true' } as any)}
       >
-        {/* Serve both formats — iOS prefers mp4 but be explicit */}
-        <source src="/videos/indexIntro.MP4" type="video/mp4" />
+        <source src="/videos/index-intro-web.mp4" type="video/mp4" />
       </video>
     </section>
   );
